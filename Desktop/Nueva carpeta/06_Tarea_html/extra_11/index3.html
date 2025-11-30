@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pirates Adventure</title>
+    <link rel="stylesheet" href="estilo.css"> 
+
+    <style>
+        .pagina { display: none; }
+        .visible { display: block; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="skull-icon">☠️</span> 
+            <h1>PIRATAS</h1>
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="#" onclick="mostrarPagina('inicio')">INICIO</a></li>
+                <li><a href="#" onclick="mostrarPagina('personajes')">PERSONAJES</a></li>
+                <li><a href="#" onclick="mostrarPagina('mapa')">MAPA</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO FIJO (PORTADA COMO ANTES) -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h2 class="main-title">LA ODISEA</h2>
+            <p class="tagline">LA VENGANZA DE LA REINA ANA</p>
+        </div>
+    </section>
+
+    <!-- INICIO -->
+    <section id="inicio" class="pagina visible content-section">
+        <h2>Concepto del Juego</h2>
+        <p>Agrega aquí el concepto del juego y una imagen representativa.</p>
+
+        <form class="formulario">
+            <label><strong>Concepto:</strong></label>
+            <textarea rows="5" placeholder="Escribe el concepto del juego..."></textarea>
+
+            <br><br>
+
+            <label><strong>Imagen del concepto:</strong></label>
+            <input type="file" accept="*">
+        </form>
+    </section>
+
+    <!-- PERSONAJES -->
+    <section id="personajes" class="pagina content-section">
+        <h2>Personajes</h2>
+        <p>Sube aquí tus 9 personajes junto con su concepto.</p>
+
+        <div class="grid-personajes">
+            <script>
+                for (let i = 1; i <= 9; i++) {
+                    document.write(`
+                        <div class="personaje-box">
+                            <label><strong>Imagen del personaje ${i}:</strong></label>
+                            <input type="file" accept="image/*">
+                            <textarea rows="3" placeholder="Concepto del personaje ${i}..."></textarea>
+                        </div>
+                    `);
+                }
+            </script>
+        </div>
+    </section>
+
+    <!-- MAPA -->
+    <section id="mapa" class="pagina content-section">
+        <h2>Mapa del Mundo</h2>
+        <p>Sube aquí la imagen del mapa y su concepto.</p>
+
+        <form class="formulario">
+            <label><strong>Imagen del mapa:</strong></label>
+            <input type="file" accept="image/*">
+
+            <br><br>
+
+            <label><strong>Concepto del mapa:</strong></label>
+            <textarea rows="5" placeholder="Describe el mapa..."></textarea>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>JULIO GÓNGORA - ROMÁN BATANERO - CHRISTIAN HINOSTROZA.</p>
+    </footer>
+
+    <!-- SCRIPT PARA CAMBIAR ENTRE PÁGINAS -->
+    <script>
+        function mostrarPagina(id){
+            document.querySelectorAll('.pagina').forEach(p => p.classList.remove('visible'));
+            document.getElementById(id).classList.add('visible');
+        }
+    </script>
+
+</body>
+</html>

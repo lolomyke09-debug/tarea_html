@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bienvenido - Julio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent: #ffdd57;
+      --glass: rgba(255,255,255,0.08);
+      --glass-2: rgba(255,255,255,0.12);
+      --text: #ffffff;
+      --muted: rgba(255,255,255,0.85);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+
+    /* Background: imagen de un carro 'bien chevere' desde Unsplash */
+    body{
+      background-image: url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=80&ixlib=rb-4.0.3&s=6a8ad3f6f3ae2b5b5f5a3d6f9a6a9f7b');
+      background-size: cover;
+      background-position: center;
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* dark overlay to make text readable */
+    .overlay{
+      position:fixed;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.65));backdrop-filter: blur(2px);
+    }
+
+    header{
+      position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:24px 36px;
+    }
+    .logo{font-weight:800;letter-spacing:1px}
+
+    nav{display:flex;gap:14px;align-items:center}
+    .nav-link{padding:10px 14px;border-radius:10px;background:var(--glass);backdrop-filter: blur(6px);text-decoration:none;color:var(--text);font-weight:600}
+    .nav-link:hover{background:var(--glass-2)}
+
+    /* Hero */
+    .hero{min-height:calc(100vh - 88px);display:flex;align-items:center;justify-content:center;padding:40px;position:relative;z-index:2}
+    .card{
+      max-width:980px;width:100%;background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:36px;border-radius:18px;border:1px solid rgba(255,255,255,0.06);box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    }
+    h1{font-size:44px;margin:0 0 12px 0;line-height:1.02;text-transform:uppercase;letter-spacing:2px}
+    p.lead{margin:0 0 20px 0;color:var(--muted)}
+
+    .buttons{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;background:transparent;border:2px solid rgba(255,255,255,0.14);text-decoration:none;color:var(--text);font-weight:700}
+    .btn.primary{background:var(--accent);color:#111;border:none}
+
+    /* Sections */
+    section{padding:80px 24px;background:transparent;color:var(--text)}
+    .container{max-width:1000px;margin:0 auto}
+    h2{font-size:28px;margin:0 0 12px}
+    .card-section{background:rgba(0,0,0,0.45);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+
+    footer{padding:24px;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:720px){
+      h1{font-size:28px}
+      header{padding:16px}
+      .card{padding:20px}
+      nav{display:none}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <header>
+    <div class="logo">Julio</div>
+    <nav>
+      <a class="nav-link" href="#deporte">DEPORTE</a>
+      <a class="nav-link" href="#juegos">JUEGOS</a>
+      <a class="nav-link" href="#sobre-mi">SOBRE MI</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="card">
+      <h1>BIENVENIDO A LA PÁGINA WEB DE JULIO</h1>
+      <p class="lead">¡Hola! Este es un sitio sencillo y moderno con fondo de carro y secciones para explorar.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#deporte">Ir a DEPORTE</a>
+        <a class="btn" href="#juegos">Ir a JUEGOS</a>
+        <a class="btn" href="#sobre-mi">Ir a SOBRE MI</a>
+      </div>
+    </div>
+  </main>
+
+  <section id="deporte">
+    <div class="container">
+      <h2>DEPORTE</h2>
+      <div class="card-section">
+        <p>Sección dedicada a tus deportes favoritos. Aquí puedes añadir noticias, calendarios o tus actividades deportivas preferidas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="juegos">
+    <div class="container">
+      <h2>JUEGOS</h2>
+      <div class="card-section">
+        <p>Esta área es para hablar de videojuegos, reseñas o tus partidas y clips favoritos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="container">
+      <h2>SOBRE MI</h2>
+      <div class="card-section">
+        <p>Cuéntale al mundo quién eres: hobbies, estudios, proyectos y cómo contactarte.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Julio — Hecho con energía y estilo 🚗
+  </footer>
+
+  <script>
+    // año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // smooth scroll for browsers
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+      anchor.addEventListener('click', function(e){
+        e.preventDefault();
+        var target = document.querySelector(this.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
+

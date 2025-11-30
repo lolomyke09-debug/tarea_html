@@ -1,0 +1,166 @@
+/* --- 1. CONFIGURACIÓN BÁSICA Y FUENTE --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Usamos una fuente similar a la de la imagen */
+    font-family: 'Cinzel', serif; 
+}
+
+/* Base de la página para colores y texto */
+body {
+    background-color: #0a0a0a; /* Fondo muy oscuro por si la imagen no carga */
+    color: #fff;
+}
+
+/* --- 2. ESTILO DE LA SECCIÓN HERO (Fondo y Posición) --- */
+.hero-section {
+    /* RUTA A TU IMAGEN DE FONDO (USANDO LA IMAGEN QUE SUBISTE) */
+    background-image: url('pirate_background.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-attachment: fixed; /* Mantiene el fondo fijo al desplazarse */
+    min-height: 100vh; 
+    
+    /* Para colocar el contenido abajo a la izquierda (similar a la referencia) */
+    display: flex;
+    justify-content: flex-start; 
+    align-items: flex-end;
+    padding: 0 50px 100px 50px; 
+}
+
+.hero-content {
+    /* Limita el ancho del texto y le da un color blanco/claro */
+    color: #fff;
+    max-width: 600px;
+    /* Sombra para que el texto resalte sobre el fondo oscuro/complejo */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+
+/* --- 3. ESTILO DE LA BARRA DE NAVEGACIÓN (HEADER) --- */
+.navbar {
+    position: fixed; /* Fija la barra en la parte superior */
+    top: 0;
+    width: 100%;
+    /* Fondo semi-transparente que se oscurece al pasar el ratón */
+    background-color: rgba(0, 0, 0, 0.6); 
+    padding: 15px 50px;
+    z-index: 1000;
+    
+    display: flex;
+    justify-content: space-between; /* Distribuye el logo a la izquierda y los enlaces a la derecha */
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+.navbar:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: #ece9dd; /* Color distintivo para el logo/título principal */
+}
+
+.logo h1 {
+    font-size: 24px;
+    margin-left: 10px;
+    font-weight: 700;
+}
+
+.skull-icon {
+    font-size: 24px;
+}
+
+.nav-links ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links ul li {
+    margin-left: 30px;
+}
+
+.nav-links ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-bottom: 2px solid transparent; /* Para la transición de hover */
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.nav-links ul li a:hover {
+    color: #aa9d68;
+    border-bottom: 2px solid #b6aa7b; /* Subrayado amarillo al pasar el ratón */
+}
+
+/* --- 4. ESTILO DEL CONTENIDO PRINCIPAL (DENTRO DE HERO) --- */
+.main-title {
+    font-size: 60px;
+    margin-bottom: 10px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.tagline {
+    font-size: 16px;
+    margin-bottom: 25px;
+    /* Fuente menos gruesa para el subtítulo */
+    font-family: Arial, sans-serif; 
+    color: #ccc;
+}
+
+.play-button {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 12px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.play-button:hover {
+    background-color: rgba(255, 255, 255, 0.2); 
+    border-color: #ffcc00;
+    color: #ffcc00;
+}
+
+/* Estilo para las secciones internas (PERSONAJES y MAPA) */
+.content-section {
+    padding: 80px 50px; 
+    min-height: 80vh; 
+    background-color: #1a1a1a; 
+    color: #fff;
+    border-top: 1px solid #333;
+    text-align: left; /* Alineamos el texto a la izquierda en estas secciones */
+}
+
+.content-section h2 {
+    font-size: 40px;
+    margin-bottom: 25px;
+    color: #ffcc00; /* Títulos secundarios en amarillo */
+    text-shadow: 1px 1px 2px #000;
+}
+
+.content-section p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Estilo para el pie de página */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #000;
+    color: #777;
+    font-size: 14px;
+}
